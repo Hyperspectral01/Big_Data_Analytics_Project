@@ -6,7 +6,7 @@ A complete **real-time sentiment analysis pipeline** that streams live tweets, p
 
 ## 📊 System Architecture
 
-![Architecture Diagram](3226f899-1344-42e4-bcd6-40c9f28b50e4.png)
+![Architecture Diagram]( diagram.png )
 
 ### Workflow Overview
 
