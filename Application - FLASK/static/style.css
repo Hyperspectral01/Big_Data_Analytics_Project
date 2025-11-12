@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+body{
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* padding: 20px 0; */
+}
+
+/* Main heading styles */
+.main-title {
+  text-align: center;
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  letter-spacing: -0.5px;
+}
+
+.main-subtitle {
+  text-align: center;
+  color: rgba(255,255,255,0.9);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+::selection{
+  color: #fff;
+  background: #667eea;
+}
+.wrapper{
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  max-width: 1000px;
+  width: 100%;
+  border-radius: 20px;
+  padding: 35px 35px 25px 35px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255,255,255,0.1);
+  position: relative;
+  margin: 0 auto;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  pointer-events: none;
+}
+.input-box{
+  padding-top: 15px;
+  border-bottom: 2px solid #f0f3f7;
+  background: rgba(255,255,255,0.5);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.input-box .tweet-area{
+  position: relative;
+  min-height: 140px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.7);
+  border-radius: 12px;
+  padding: 15px;
+  border: 2px solid rgba(102, 126, 234, 0.1);
+  transition: all 0.3s ease;
+}
+
+.input-box .tweet-area:focus-within {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+.tweet-area::-webkit-scrollbar{
+  width: 0px;
+}
+.tweet-area .placeholder{
+  position: absolute;
+  margin-top: -3px;
+  font-size: 18px;
+  color: #8892b0;
+  pointer-events: none;
+  font-weight: 400;
+}
+.tweet-area .input{
+  outline: none;
+  font-size: 16px;
+  min-height: inherit;
+  word-wrap: break-word;
+  word-break: break-all;
+  color: #2d3748;
+  line-height: 1.6;
+}
+.tweet-area .editable{
+  position: relative;
+  z-index: 5;
+}
+.tweet-area .readonly{
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  color: transparent;
+  background: transparent;
+}
+.readonly .highlight{
+  background: #fd9bb0;
+}
+.input-box .privacy{
+  color: #667eea;
+  margin: 15px 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  font-weight: 500;
+}
+.privacy:hover, .icons li:hover{
+  background: rgba(102, 126, 234, 0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+.privacy i{
+  font-size: 18px;
+}
+.privacy span{
+  font-size: 15px;
+  font-weight: 600;
+  margin-left: 7px;
+}
+.bottom{
+  display: flex;
+  margin-top: 13px;
+  align-items: center;
+  justify-content: space-between;
+}
+.bottom .icons{
+  display: inline-flex;
+}
+.icons li{
+  list-style: none;
+  color: #667eea;
+  font-size: 18px;
+  margin: 0 3px;
+  height: 42px;
+  width: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  background: rgba(102, 126, 234, 0.08);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+}
+.bottom .content{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.bottom .counter{
+  color: #333;
+  display: none;
+  font-weight: 500;
+  margin-right: 15px;
+  padding-right: 15px;
+  border-right: 1px solid #aab8c2;
+}
+.bottom button{
+  padding: 12px 24px;
+  border: none;
+  outline: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  margin-left: 10px;
+}
+.bottom button.active{
+  opacity: 1;
+  pointer-events: auto;
+}
+.bottom button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #5a67d8 0%, #667eea 100%);
+}
+
+.bottom button:active {
+  transform: translateY(0);
+}
+
+/* Additional modern styling */
+.bottom .counter{
+  color: #4a5568;
+  display: none;
+  font-weight: 600;
+  margin-right: 20px;
+  padding-right: 20px;
+  border-right: 2px solid #e2e8f0;
+  font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .main-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0 20px;
+  }
+  
+  .wrapper {
+    margin: 0 20px;
+    padding: 25px 20px;
+  }
+  
+  .bottom .content {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .bottom button {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* Loading animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wrapper {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.main-title, .main-subtitle {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.main-subtitle {
+  animation-delay: 0.2s;
+}
+
+/* Glassmorphism effect enhancement */
+.wrapper {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Better scrollbar */
+.tweet-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tweet-area::-webkit-scrollbar-track {
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 3px;
+}
+
+.tweet-area::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.3);
+  border-radius: 3px;
+}
+
+.tweet-area::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.5);
+}

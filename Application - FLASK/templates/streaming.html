@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        @import url(http://weloveiconfonts.com/api/?family=fontawesome);
+
+        [class*="fontawesome-"]:before {
+          font-family: 'fontawesome', sans-serif;
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        html, body {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: #2d3748;
+          font-family: 'Inter', sans-serif;
+          font-size: 14px;
+          -webkit-font-smoothing: antialiased;
+          min-height: 100vh;
+          padding: 20px 0;
+        }
+
+        a, a:visited {
+          color: #4099FF;
+          text-decoration: none;
+        }
+
+        /* Main heading styles */
+        .main-title {
+          text-align: center;
+          color: white;
+          font-size: 2.5rem;
+          font-weight: 800;
+          margin-bottom: 1rem;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+          letter-spacing: -0.5px;
+        }
+
+        .main-subtitle {
+          text-align: center;
+          color: rgba(255,255,255,0.9);
+          font-size: 1.1rem;
+          font-weight: 400;
+          margin-bottom: 2rem;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }  
+        
+        .wrapper {
+          margin-bottom: 25px;
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255,255,255,0.2);
+          border-radius: 20px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+          overflow: hidden;
+          display: flex;
+          flex-direction: row;
+          transition: all 0.3s ease;
+        }
+        
+        .wrapper:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid rgba(102, 126, 234, 0.2);
+            padding: 5px;
+            background: rgba(255,255,255,0.8);
+            margin: 15px;
+            object-fit: cover;
+        }
+
+        article {
+          flex: 1;
+          padding: 20px;
+          border-bottom: none;
+        }
+
+        h2 {
+          margin: 0 0 10px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #2d3748;
+        }
+
+        p {
+          font-size: 0.95rem;
+          line-height: 1.6;
+          margin-bottom: 8px;
+          color: #4a5568;
+        }
+        
+        p:first-of-type {
+          font-weight: 500;
+          color: #2d3748;
+        }
+        
+        .prediction-info {
+          display: flex;
+          gap: 15px;
+          margin-top: 12px;
+        }
+        
+        .prediction-info span {
+          padding: 4px 12px;
+          border-radius: 15px;
+          font-size: 0.85rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+        
+        .prediction-info span:first-child {
+          background: rgba(102, 126, 234, 0.1);
+          color: #667eea;
+        }
+        
+        .prediction-info span:last-child {
+          background: rgba(118, 75, 162, 0.1);
+          color: #764ba2;
+        }
+
+        /* Animation for new tweets */
+        @keyframes slideInRight {
+          from {
+            opacity: 0;
+            transform: translateX(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        .wrapper {
+          animation: slideInRight 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+{% include "header.html" %}
+<h1 class="main-title">Live Tweet Stream</h1>
+<p class="main-subtitle">Watch real-time sentiment analysis as tweets are processed</p>
+
+<div class="container">
+  <div class="tweets-container">
+  </div>
+</div>
+
+<script>
+  var source = new EventSource("/stream_inserts");
+  source.onmessage = function(event) {
+    var tweet = JSON.parse(event.data);
+    var wrapper = document.createElement('div');
+    wrapper.classList.add('wrapper');
+    wrapper.innerHTML = `
+      <img src="https://store-images.s-microsoft.com/image/apps.60673.9007199266244427.4d45042b-d7a5-4a83-be66-97779553b24d.5d82b7eb-9734-4b51-b65d-a0383348ab1b?h=464" alt="Tweet Avatar">
+      <article>
+        <p>
+          <strong>Tweet Content:</strong> ${tweet.content}
+        </p>
+        <div class="prediction-info">
+          <span>Sentiment: ${tweet.prediction}</span>
+          <span>Confidence: ${(tweet.confidence * 100).toFixed(1)}%</span>
+        </div>
+      </article>
+    `;
+    var tweetsContainer = document.querySelector('.tweets-container');
+    tweetsContainer.insertBefore(wrapper, tweetsContainer.firstChild);
+  };
+</script>
+</body>
+</html>

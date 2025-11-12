@@ -1,0 +1,91 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Real-time Tweet Streaming</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Tweet</title>
+    <style>
+        .header-navigation {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            font-family: 'Inter', sans-serif;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navigation {
+            margin-left:auto;
+            margin-right:auto;
+            font-size:16px;
+            height:70px;
+            display: flex;
+            flex-direction: row;
+            
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .navigation .nav-item {
+            margin-top: 10px;
+            float: left;
+        }
+        .navigation .nav-item a {
+            padding:25px 35px;
+            text-decoration:none;
+            color:#667eea;
+            border-right:1px solid rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            position: relative;
+         }
+        .navigation .nav-item:last-child a{
+            border-right:none;
+        }
+        .navigation .nav-item a:hover {
+           color: #764ba2;
+           background: rgba(102, 126, 234, 0.05);
+           transform: translateY(-1px);
+         }
+         
+        .navigation .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navigation .nav-item a:hover::after {
+            width: 60%;
+        }
+        .v-center {
+            text-align:center;
+            position:relative;
+            top:50%;
+            transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+            -moz-transform: translateY(-50%);
+        }
+        
+    </style>
+</head>
+<body>
+<div class="header-navigation">
+    <div class="navigation">
+        <span class="nav-item v-center"><a href="/">Tweets</a></span>
+        <span class="nav-item v-center"><a href="/stream">Streaming</a></span>
+        <!-- <span class="nav-item v-center"><a href="/validation">Validate test</a></span> -->
+
+    </div>
+</div>

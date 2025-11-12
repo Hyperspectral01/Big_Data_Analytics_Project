@@ -1,0 +1,29 @@
+fill all common ignore patterns here
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+
+# dependencies
+__pycache__/
+*.py[cod]
+*$py.class  
+*.so
+*.dylib
+
+# distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+
+
+.env
+.venv
+env/
+venv/
+.env-local
+
+readme.txt
+
